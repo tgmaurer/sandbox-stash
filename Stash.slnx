@@ -1,1 +1,9 @@
-<Solution />
+<Solution>
+  <Project Path="src/Stash.Api/Stash.Api.csproj" Id="bf7050bb-c349-4474-b0d8-4c8e8a55e1cc" />
+  <Project Path="src/Stash.Client/Stash.Client.csproj" Id="26e237fb-a59e-4e50-9941-d48f18c0cddc" />
+  <Project Path="src/Stash.Common/Stash.Common.csproj" Id="a9700fe1-3761-4b57-9fde-69e1b39b1718" />
+  <Project Path="src/Stash.DataAccess.Interfaces/Stash.DataAccess.Interfaces.csproj" Id="b3ccee22-7f71-41ba-93ff-20023f899ce9" />
+  <Project Path="src/Stash.DataAccess/Stash.DataAccess.csproj" Id="51f71989-e655-4f62-8022-67e65c02f583" />
+  <Project Path="src/Stash.Logic.Interfaces/Stash.Logic.Interfaces.csproj" Id="69ab855d-7c44-4852-8012-7c885365d6cb" />
+  <Project Path="src/Stash.Logic/Stash.Logic.csproj" Id="819aca36-6863-4726-9f9c-8f53071c2374" />
+</Solution>
