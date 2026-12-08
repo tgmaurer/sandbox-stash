@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Stash.Common\Stash.Common.csproj" />
+    <ProjectReference Include="..\Stash.DataAccess.Interfaces\Stash.DataAccess.Interfaces.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -10,4 +10,12 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Stash.Common\Stash.Common.csproj" />
+    <ProjectReference Include="..\Stash.DataAccess.Interfaces\Stash.DataAccess.Interfaces.csproj" />
+    <ProjectReference Include="..\Stash.DataAccess\Stash.DataAccess.csproj" />
+    <ProjectReference Include="..\Stash.Logic.Interfaces\Stash.Logic.Interfaces.csproj" />
+    <ProjectReference Include="..\Stash.Logic\Stash.Logic.csproj" />
+  </ItemGroup>
+
 </Project>
