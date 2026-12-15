@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/_SolutionItems/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="src/Stash.Api/Stash.Api.csproj" Id="bf7050bb-c349-4474-b0d8-4c8e8a55e1cc" />
   <Project Path="src/Stash.Client/Stash.Client.csproj" Id="26e237fb-a59e-4e50-9941-d48f18c0cddc" />
   <Project Path="src/Stash.Common/Stash.Common.csproj" Id="a9700fe1-3761-4b57-9fde-69e1b39b1718" />
