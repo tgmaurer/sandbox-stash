@@ -1,9 +1,10 @@
-﻿namespace Stash.Common.Entities;
+namespace Stash.Common.Entities;
 
 public class SavedShelf
 {
     public int UserId { get; set; }
     public int ShelfId { get; set; }
+
     public DateTime SavedAt { get; set; }
 
     // Navigation properties

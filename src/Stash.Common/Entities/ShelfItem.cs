@@ -1,4 +1,4 @@
-﻿using Stash.Common.Enums;
+using Stash.Common.Enums;
 
 namespace Stash.Common.Entities;
 
@@ -7,6 +7,7 @@ public class ShelfItem
 {
     public int ShelfId { get; set; }
     public int MediaItemId { get; set; }
+
     public ItemStatus Status { get; set; }
     public string? Note { get; set; }
     public DateTime AddedAt { get; set; }

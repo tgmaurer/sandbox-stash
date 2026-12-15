@@ -1,4 +1,4 @@
-﻿using Stash.Common.Enums;
+using Stash.Common.Enums;
 
 namespace Stash.Common.Entities;
 
@@ -9,9 +9,10 @@ public class MediaItem
     public MediaType Type { get; set; }
     public string? Url { get; set; }
     public int? Year { get; set; }
-    public int OwnerId { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public int OwnerId { get; set; }
+
 
     // Navigation properties
     /// <summary>The user who owns the media item.</summary>

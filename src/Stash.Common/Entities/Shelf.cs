@@ -1,4 +1,4 @@
-﻿namespace Stash.Common.Entities;
+namespace Stash.Common.Entities;
 
 public class Shelf
 {
@@ -6,10 +6,9 @@ public class Shelf
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
     public bool IsPublic { get; set; }
-    public int OwnerId { get; set; }
     public DateTime CreatedAt { get; set; }
-
     public DateTime? UpdatedAt { get; set; }
+    public int OwnerId { get; set; }
 
     // Navigation properties
     /// <summary>The user who owns the shelf.</summary>
