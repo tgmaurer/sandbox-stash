@@ -43,15 +43,17 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.UpdatedAt)
             .HasColumnName("UpdatedAt");
 
-        builder.HasMany(u => u.Shelves)
-            .WithOne(s => s.Owner)
-            .HasForeignKey(s => s.OwnerId)
-            .OnDelete(DeleteBehavior.Cascade);
+        // Redundant, configured on MediaItemsConfiguration.
+        //builder.HasMany(u => u.Shelves)
+        //    .WithOne(s => s.Owner)
+        //    .HasForeignKey(s => s.OwnerId)
+        //    .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(u => u.SavedShelves)
-            .WithOne(ss => ss.User)
-            .HasForeignKey(ss => ss.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
+        // Redundant, configured on MediaItemsConfiguration.
+        //builder.HasMany(u => u.SavedShelves)
+        //    .WithOne(ss => ss.User)
+        //    .HasForeignKey(ss => ss.UserId)
+        //    .OnDelete(DeleteBehavior.Cascade);
 
         // Redundant, configured on MediaItemsConfiguration.
         //builder.HasMany(u => u.MediaItems)
