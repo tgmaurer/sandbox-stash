@@ -1,6 +1,31 @@
-﻿namespace Stash.DataAccess.Schema;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public class MediaItemConfiguration
+using Stash.Common.Entities;
+
+namespace Stash.DataAccess.Schema;
+
+public class MediaItemConfiguration : IEntityTypeConfiguration<MediaItem>
 {
-    //TODO
+    public void Configure(EntityTypeBuilder<MediaItem> builder)
+    {
+        builder.ToTable("MediaItems");
+
+        builder.HasKey(mi => mi.Id);
+        builder.Property(mi => mi.Id).HasColumnName("Id").ValueGeneratedOnAdd();
+
+        builder.Property(mi => mi.Title).HasColumnName("Title").HasMaxLength(254).IsUnicode().IsRequired();
+
+        builder.Property(mi => mi.Type).HasColumnName("Type").IsRequired();
+
+        builder.Property(mi => mi.Url).HasColumnName("Url").HasMaxLength(3000).IsUnicode();
+
+        builder.Property(mi => mi.Year).HasColumnName("Year");
+
+        builder.Property(mi => mi.CreatedAt).HasColumnName("CreatedAt").IsRequired();
+
+        builder.Property(mi => mi.UpdatedAt).HasColumnName("UpdatedAt");
+
+        builder.HasOne(mi => mi.Owner).WithMany(u => u.MediaItems).HasForeignKey(mi => mi.OwnerId).OnDelete(DeleteBehavior.Cascade).IsRequired();
+    }
 }

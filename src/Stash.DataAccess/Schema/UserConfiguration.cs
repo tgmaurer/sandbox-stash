@@ -53,9 +53,10 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
             .HasForeignKey(ss => ss.UserId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.HasMany(u => u.MediaItems)
-            .WithOne(mi => mi.Owner)
-            .HasForeignKey(mi => mi.OwnerId)
-            .OnDelete(DeleteBehavior.Cascade);
+        // Redundant, configured on MediaItemsConfiguration.
+        //builder.HasMany(u => u.MediaItems)
+        //    .WithOne(mi => mi.Owner)
+        //    .HasForeignKey(mi => mi.OwnerId)
+        //    .OnDelete(DeleteBehavior.Cascade);
     }
 }
