@@ -1,8 +1,8 @@
-﻿namespace Stash.Common.Enums;
+namespace Stash.Common.Enums;
 
 public enum ItemStatus
 {
-    Open,
-    InProgress,
-    Done
+    Open = 0,
+    InProgress = 1,
+    Done = 2
 }
