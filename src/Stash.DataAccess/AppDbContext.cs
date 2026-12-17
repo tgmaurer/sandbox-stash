@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Stash.Common.Entities;
+using Stash.DataAccess.Schema;
 
 namespace Stash.DataAccess;
 
@@ -14,12 +15,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        // Configure the composite primary key for the ShelfItem entity
-        // TODO: Implement the configurations first.
-        //modelBuilder.ApplyConfiguration(new MediaItemConfiguration());
-        //modelBuilder.ApplyConfiguration(new ShelfConfiguration());
-        //modelBuilder.ApplyConfiguration(new ShelfItemConfiguration());
-        //modelBuilder.ApplyConfiguration(new SavedShelfConfiguration());
-        //modelBuilder.ApplyConfiguration(new UserConfiguration());
+
+        modelBuilder.ApplyConfiguration(new MediaItemConfiguration());
+        modelBuilder.ApplyConfiguration(new ShelfConfiguration());
+        modelBuilder.ApplyConfiguration(new ShelfItemConfiguration());
+        modelBuilder.ApplyConfiguration(new SavedShelfConfiguration());
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
     }
 }
