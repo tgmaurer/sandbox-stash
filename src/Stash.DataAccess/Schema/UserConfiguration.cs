@@ -23,8 +23,8 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.Email)
             .HasColumnName("Email")
             .HasMaxLength(254)
-            .IsUnicode();
-        //.IsRequired();
+            .IsUnicode()
+            .IsRequired();
 
         builder.Property(u => u.PasswordHash)
             .HasColumnName("PasswordHash")

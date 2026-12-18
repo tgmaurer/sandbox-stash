@@ -22,13 +22,16 @@ public class ShelfItemConfiguration : IEntityTypeConfiguration<ShelfItem>
         builder.HasOne(si => si.Shelf)
             .WithMany(s => s.Items)
             .HasForeignKey(si => si.ShelfId)
-            .OnDelete(DeleteBehavior.NoAction) // Not quite sure on that delete behavior yet.
+            .OnDelete(DeleteBehavior.Cascade) // Deleting a shelf removes its entries; the media items themselves stay.
             .IsRequired();
 
+        // SQL Server rejects a second cascade path to ShelfItem (User -> Shelf -> ShelfItem and
+        // User -> MediaItem -> ShelfItem), so only EF cascades here: it deletes the ShelfItems it tracks,
+        // the database itself has NO ACTION. Load or delete the ShelfItems before deleting a media item.
         builder.HasOne(si => si.MediaItem)
             .WithMany(mi => mi.ShelfItems)
             .HasForeignKey(si => si.MediaItemId)
-            .OnDelete(DeleteBehavior.NoAction) // Not quite sure on that delete behavior yet.
+            .OnDelete(DeleteBehavior.ClientCascade)
             .IsRequired();
     }
 }
