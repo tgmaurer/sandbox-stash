@@ -5,7 +5,7 @@ using Stash.Common.Entities;
 
 namespace Stash.DataAccess.Schema;
 
-public class MediaItemConfiguration : IEntityTypeConfiguration<MediaItem>
+internal class MediaItemConfiguration : IEntityTypeConfiguration<MediaItem>
 {
     public void Configure(EntityTypeBuilder<MediaItem> builder)
     {

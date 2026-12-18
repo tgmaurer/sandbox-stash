@@ -5,7 +5,7 @@ using Stash.Common.Entities;
 
 namespace Stash.DataAccess.Schema;
 
-public class SavedShelfConfiguration : IEntityTypeConfiguration<SavedShelf>
+internal class SavedShelfConfiguration : IEntityTypeConfiguration<SavedShelf>
 {
     public void Configure(EntityTypeBuilder<SavedShelf> builder)
     {
