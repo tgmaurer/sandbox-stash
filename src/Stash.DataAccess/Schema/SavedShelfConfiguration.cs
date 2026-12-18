@@ -9,7 +9,7 @@ internal class SavedShelfConfiguration : IEntityTypeConfiguration<SavedShelf>
 {
     public void Configure(EntityTypeBuilder<SavedShelf> builder)
     {
-        builder.ToTable("SavedShelf");
+        builder.ToTable("SavedShelves");
 
         builder.Property(ss => ss.SavedAt).HasColumnName("SavedAt").IsRequired();
 

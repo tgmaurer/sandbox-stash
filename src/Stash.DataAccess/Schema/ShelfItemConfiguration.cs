@@ -9,7 +9,7 @@ internal class ShelfItemConfiguration : IEntityTypeConfiguration<ShelfItem>
 {
     public void Configure(EntityTypeBuilder<ShelfItem> builder)
     {
-        builder.ToTable("ShelfItem");
+        builder.ToTable("ShelfItems");
 
         builder.Property(si => si.Status).HasColumnName("Status").IsRequired();
 

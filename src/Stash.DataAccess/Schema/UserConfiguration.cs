@@ -26,9 +26,12 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
             .IsUnicode()
             .IsRequired();
 
+        // Hashes are short ASCII strings (BCrypt 60, ASP.NET Identity ~84, Argon2 ~100 chars);
+        // 256 leaves room for any algorithm without falling back to nvarchar(max).
         builder.Property(u => u.PasswordHash)
             .HasColumnName("PasswordHash")
-            .IsUnicode()
+            .HasMaxLength(256)
+            .IsUnicode(false)
             .IsRequired();
 
         builder.Property(u => u.DisplayName)
@@ -43,22 +46,14 @@ internal class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.UpdatedAt)
             .HasColumnName("UpdatedAt");
 
-        // Redundant, configured on MediaItemsConfiguration.
-        //builder.HasMany(u => u.Shelves)
-        //    .WithOne(s => s.Owner)
-        //    .HasForeignKey(s => s.OwnerId)
-        //    .OnDelete(DeleteBehavior.Cascade);
+        // Unique: no two accounts may share a username or an email. The default SQL Server
+        // collation is case-insensitive, so "Foo@x.ch" and "foo@x.ch" count as the same.
+        builder.HasIndex(u => u.Username).IsUnique();
+        builder.HasIndex(u => u.Email).IsUnique();
 
-        // Redundant, configured on MediaItemsConfiguration.
-        //builder.HasMany(u => u.SavedShelves)
-        //    .WithOne(ss => ss.User)
-        //    .HasForeignKey(ss => ss.UserId)
-        //    .OnDelete(DeleteBehavior.Cascade);
-
-        // Redundant, configured on MediaItemsConfiguration.
-        //builder.HasMany(u => u.MediaItems)
-        //    .WithOne(mi => mi.Owner)
-        //    .HasForeignKey(mi => mi.OwnerId)
-        //    .OnDelete(DeleteBehavior.Cascade);
+        // Relationships are configured once, on the dependent side (the entity holding the foreign key):
+        //   Shelves      -> ShelfConfiguration
+        //   SavedShelves -> SavedShelfConfiguration
+        //   MediaItems   -> MediaItemConfiguration
     }
 }
